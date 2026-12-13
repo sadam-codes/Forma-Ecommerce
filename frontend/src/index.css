@@ -1,0 +1,217 @@
+@import "tailwindcss";
+
+/* Shared palette: utility classes and component styles use the same tokens. */
+@theme {
+  --color-state-muted: #829173;
+  --color-caption: #909681;
+  --color-ink: #344b3e;
+  --color-surface: #fffefa;
+  --color-muted: #7d8b6e;
+  --color-hover: #e9edde;
+  --color-border: #dfe3d5;
+  --color-icon: #68795b;
+  --color-on-primary: #fffef6;
+  --color-primary-hover: #263c2f;
+  --color-heading: #475b3d;
+  --color-accent: #6d805b;
+  --color-border-strong: #ced7c2;
+  --color-secondary-hover: #e6ecd9;
+}
+
+/* Repeated visual patterns live here; page-specific layout stays with its JSX. */
+@layer components {
+  .brand-link {
+    @apply
+      inline-flex shrink-0 items-center gap-1 text-[30px] leading-none font-semibold tracking-[-2px]
+      md:text-[35px] [&>svg]:mr-1 [&>svg]:size-8 md:[&>svg]:size-9 [&>span]:mt-1 [&>span]:ml-1
+      [&>span]:self-start [&>span]:text-[10px] [&>span]:tracking-normal;
+  }
+
+  .button-icon {
+    @apply
+      inline-flex size-9 shrink-0 items-center justify-center rounded-full border border-border
+      bg-surface text-icon hover:bg-hover disabled:opacity-50;
+  }
+
+  .button-secondary {
+    @apply
+      inline-flex items-center justify-center gap-4 rounded border border-border-strong
+      bg-transparent px-5 py-3.5 text-xs font-medium text-ink transition-colors
+      hover:bg-secondary-hover disabled:opacity-60;
+  }
+
+  .button-primary {
+    @apply
+      inline-flex items-center justify-center gap-4 rounded border border-ink bg-ink px-5 py-3.5
+      text-xs font-medium text-on-primary transition-colors hover:bg-primary-hover
+      disabled:opacity-60;
+  }
+
+  .text-link {
+    @apply
+      inline-flex items-center gap-1.5 border-0 bg-transparent p-0 text-xs text-[#5b7150]
+      underline-offset-4 hover:underline;
+  }
+
+  .auth-eyebrow {
+    @apply
+      flex items-center justify-between gap-3 text-[#6b7764] [&>span:first-child]:text-[8px]
+      [@media(max-height:900px)]:hidden;
+  }
+
+  .auth-footer-note {
+    @apply
+      mt-5 flex items-center gap-3 [&>span:not(:empty)]:inline-flex
+      [&>span:not(:empty)]:items-center [&>span:not(:empty)]:justify-center
+      [&>span:not(:empty)]:gap-1 [&>span:not(:empty)]:text-[9px]
+      [&>span:not(:empty)]:whitespace-nowrap [&>span:not(:empty)]:text-[#969d8a]
+      [@media(max-height:900px)]:hidden;
+  }
+
+  .collection-heading {
+    @apply
+      flex flex-col items-start justify-between gap-5 pt-2 pb-7 md:flex-row md:items-center md:gap-7
+      md:pt-5 md:pb-9 [&_h1]:mt-4 [&_h1]:mb-3.5 [&_h1]:font-[Georgia]
+      [&_h1]:text-[clamp(32px,4vw,54px)] [&_h1]:leading-[1.15] [&_h1]:tracking-[-1.5px]
+      [&_em]:text-accent [&_p]:text-xs [&_p]:leading-relaxed [&_p]:text-caption md:[&_p]:text-[13px];
+  }
+
+  .search-field {
+    @apply
+      flex min-w-0 items-center gap-2.5 rounded border border-[#dee3d3] bg-[#fffef9] px-3.5 py-3
+      text-[#8d997e] focus-within:border-[#8d9f7c] md:min-w-[235px] [&>svg]:shrink-0
+      [&>input]:w-full [&>input]:min-w-0 [&>input]:border-0 [&>input]:bg-transparent
+      [&>input]:text-base [&>input]:text-[#44573b] [&>input]:outline-none md:[&>input]:text-xs;
+  }
+
+  .collection-state {
+    @apply
+      flex flex-col items-center justify-center gap-4 px-5 py-16 text-center text-state-muted
+      [&>h2]:font-[Georgia] [&>h2]:text-[28px] [&>h2]:text-heading [&>p]:max-w-[450px] [&>p]:text-xs
+      [&>p]:leading-relaxed;
+  }
+
+  .auth-field {
+    @apply
+      mb-3 [&>label]:mb-1.5 [&>label]:flex [&>label]:items-baseline [&>label]:justify-between
+      [&>label]:gap-2 [&>label]:text-[11px] [&>label]:font-medium [&>label>span]:text-[9px]
+      [&>label>span]:font-normal [&>label>span]:text-[#929587] [@media(max-height:650px)]:mb-2.5;
+  }
+
+  .auth-input {
+    @apply
+      flex min-h-11 items-center rounded border border-[#dcdfd3] bg-[#fcfcf8]
+      focus-within:border-[#84987a] focus-within:ring-3 focus-within:ring-[#667c5210] [&>svg]:ml-3
+      [&>svg]:shrink-0 [&>svg]:text-[#969e8d] [&>svg]:stroke-[1.35] [&>input]:w-full
+      [&>input]:min-w-0 [&>input]:border-0 [&>input]:bg-transparent [&>input]:px-3 [&>input]:py-2.5
+      [&>input]:text-base [&>input]:text-[#303c2c] [&>input]:outline-none md:[&>input]:text-xs
+      [&>input]:placeholder:text-[11px] [&>input]:placeholder:text-[#a0a496];
+  }
+}
+
+@layer components {
+  .toast-notification {
+    @apply
+      pointer-events-auto flex items-start gap-3 rounded-xl
+      border border-l-4 border-[#dce4d5] border-l-[#617b55] bg-surface
+      p-4 shadow-xl shadow-[#26382c20] data-[type=error]:border-[#ecd9cf] data-[type=error]:border-l-[#b16a53]
+      [&>button]:-mt-1 [&>button]:-mr-1 [&>button]:grid [&>button]:shrink-0 [&>button]:place-items-center
+      [&>button]:rounded [&>button]:p-1.5 [&>button]:text-[#8a927f] hover:[&>button]:bg-[#eeeee7];
+  }
+
+  .product-form-fields {
+    @apply
+      m-0 grid min-w-0 grid-cols-1 gap-4
+      border-0 p-0 disabled:opacity-60 md:grid-cols-2 md:gap-5
+      [&>label]:flex [&>label]:min-w-0 [&>label]:flex-col [&>label]:items-start [&>label]:gap-2
+      [&>label]:text-[11px] [&>label]:text-[#687c57] [&>label>input]:w-full [&>label>input]:min-w-0 [&>label>input]:rounded
+      [&>label>input]:border [&>label>input]:border-[#dae2ce] [&>label>input]:bg-[#fcfcf7] [&>label>input]:p-3 [&>label>input]:text-base
+      md:[&>label>input]:text-xs [&_textarea]:w-full [&_textarea]:min-w-0 [&_textarea]:resize-y [&_textarea]:rounded
+      [&_textarea]:border [&_textarea]:border-[#dae2ce] [&_textarea]:bg-[#fcfcf7] [&_textarea]:p-3 [&_textarea]:text-base
+      md:[&_textarea]:text-xs [&_input:focus-visible]:outline-2 [&_input:focus-visible]:outline-[#c6d1b8] [&_textarea:focus-visible]:outline-2 [&_textarea:focus-visible]:outline-[#c6d1b8];
+  }
+
+  .product-image-picker {
+    @apply
+      flex min-w-0 flex-1 flex-col items-start
+      gap-2 text-[#718362] [&>strong]:text-xs [&>strong]:font-medium [&>span]:max-w-full
+      [&>span]:text-[10px] [&>span]:wrap-anywhere [&>input]:mt-1 [&>input]:w-full [&>input]:min-w-0
+      [&>input]:text-[11px] [&>input]:file:mr-2.5 [&>input]:file:cursor-pointer [&>input]:file:rounded [&>input]:file:border
+      [&>input]:file:border-[#ced8c0] [&>input]:file:bg-surface [&>input]:file:px-3 [&>input]:file:py-2 [&>input]:file:text-[#61764f];
+  }
+
+  .account-heading {
+    @apply
+      relative [&>h1]:font-[Georgia] [&>h1]:wrap-anywhere [&>h1]:text-[clamp(30px,3vw,42px)] [&>h1]:leading-[1.15]
+      [&>h1]:tracking-[-1.3px] [&_em]:font-normal [&_em]:text-[#58694d] [&>p]:mt-2.5 [&>p]:mb-4
+      [&>p]:text-[11px] [&>p]:leading-relaxed [&>p]:text-[#84867a] [@media(max-height:650px)]:mb-4 [@media(max-height:650px)]:[&>h1]:text-[28px]
+      [@media(max-height:650px)]:[&>p]:hidden;
+  }
+
+  .store-navigation {
+    @apply
+      order-3 mt-3 flex w-full items-center
+      justify-center gap-5 lg:order-none lg:mt-0 lg:w-auto
+      md:gap-8 [&>a]:relative [&>a]:py-2 [&>a]:text-[11px] [&>a]:text-[#858b7b]
+      md:[&>a]:text-[13px] [&>a[aria-current=page]]:text-ink [&>a[aria-current=page]]:after:absolute [&>a[aria-current=page]]:after:bottom-0 [&>a[aria-current=page]]:after:left-1/2
+      [&>a[aria-current=page]]:after:size-1 [&>a[aria-current=page]]:after:rounded-full [&>a[aria-current=page]]:after:bg-[#718365];
+  }
+
+  .inventory-summary {
+    @apply
+      mb-6 grid grid-cols-3 gap-2 md:mb-7
+      md:gap-5 [&>div]:flex [&>div]:flex-col [&>div]:gap-3 [&>div]:rounded-lg
+      [&>div]:border [&>div]:border-[#e1e5d7] [&>div]:bg-[#f0f1e9] [&>div]:px-3 [&>div]:py-4
+      md:[&>div]:gap-4 md:[&>div]:px-6 md:[&>div]:py-5 [&_span]:text-[9px] [&_span]:text-[#849075]
+      md:[&_span]:text-[11px] [&_strong]:font-[Georgia] [&_strong]:text-3xl [&_strong]:font-normal [&_strong]:text-[#42583a]
+      md:[&_strong]:text-4xl;
+  }
+
+  .home-introduction {
+    @apply
+      self-center px-6 py-9 md:px-8 lg:px-14
+      lg:py-16 [&>span:first-child]:flex [&>span:first-child]:items-center [&>span:first-child]:gap-2 [&>h1]:my-6
+      [&>h1]:font-[Georgia] [&>h1]:text-[clamp(44px,4.8vw,72px)] [&>h1]:leading-[1.05] [&>h1]:tracking-[-2px] [&_em]:text-[#687b54]
+      [&>p]:mb-7 [&>p]:max-w-[350px] [&>p]:text-[13px] [&>p]:leading-loose [&>p]:text-[#838a78];
+  }
+
+  .store-benefits {
+    @apply
+      grid border-y border-[#e0e4d7] md:grid-cols-3 [&>article]:border-b
+      [&>article]:border-[#e0e4d7] [&>article]:py-6 md:[&>article]:border-r md:[&>article]:border-b-0 md:[&>article]:p-7
+      [&>article:first-child]:pl-0 [&>article:last-child]:border-0 [&_svg]:stroke-[1.3] [&_svg]:text-[#7c8e6b] [&_h3]:mt-4
+      [&_h3]:mb-2 [&_h3]:text-[13px] [&_h3]:font-medium [&_p]:text-xs [&_p]:leading-loose
+      [&_p]:text-[#8a927c];
+  }
+
+  .auth-heading {
+    @apply
+      relative [&>h1]:font-[Georgia] [&>h1]:text-[clamp(30px,3vw,42px)] [&>h1]:leading-[1.15] [&>h1]:tracking-[-1.3px]
+      [&_em]:text-[0.85em] [&_em]:font-normal [&_em]:text-[#58694d] [&>p]:mt-2.5 [&>p]:mb-4
+      [&>p]:text-[11px] [&>p]:leading-relaxed [&>p]:text-[#84867a] [@media(max-height:650px)]:mb-4 [@media(max-height:650px)]:[&>h1]:text-[28px]
+      [@media(max-height:650px)]:[&>p]:hidden;
+  }
+
+  .product-card {
+    @apply
+      min-w-0 group-data-[view=list]/products:grid group-data-[view=list]/products:grid-cols-[100px_minmax(0,1fr)] group-data-[view=list]/products:gap-x-4 md:group-data-[view=list]/products:grid-cols-[180px_minmax(0,1fr)]
+      md:group-data-[view=list]/products:gap-x-7 group-data-[view=compact]/products:grid group-data-[view=compact]/products:grid-cols-[72px_minmax(0,1fr)] group-data-[view=compact]/products:gap-x-4 [&>h2]:my-2
+      [&>h2]:font-[Georgia] [&>h2]:text-xl [&>h2]:wrap-anywhere md:[&>h2]:text-2xl [&>p]:line-clamp-2
+      [&>p]:text-[11px] [&>p]:leading-relaxed [&>p]:text-[#929984] [&>p]:wrap-anywhere md:[&>p]:text-xs
+      group-data-[view=compact]/products:[&>h2]:my-1 group-data-[view=compact]/products:[&>p]:line-clamp-1;
+  }
+
+  .product-card-image {
+    @apply
+      relative isolate grid aspect-[4/4.6] place-items-center
+      overflow-hidden rounded-md bg-[#eeeee5] [&>img]:absolute [&>img]:z-10
+      [&>img]:size-full [&>img]:object-cover group-data-[view=list]/products:row-span-4 group-data-[view=compact]/products:row-span-4 group-data-[view=compact]/products:aspect-square
+      group-data-[view=compact]/products:[&>span]:hidden;
+  }
+  .sign-out-button {
+    @apply mx-auto mt-6 flex items-center justify-center gap-2 rounded bg-transparent p-2 text-[11px] text-[#828b76] hover:text-ink disabled:opacity-50;
+  }
+  .sign-out-link {
+    @apply mt-4 text-xs underline underline-offset-4 disabled:opacity-50;
+  }
+}
