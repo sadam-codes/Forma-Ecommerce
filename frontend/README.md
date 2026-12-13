@@ -9,7 +9,7 @@ and horizontal scrolling inside the admin inventory table on narrow screens.
 
 ## Run locally
 
-Start the backend on port 3000, then run from `frontend`:
+Copy `.env.example` to `.env`, then run from `frontend`:
 
 ```sh
 npm install
@@ -22,8 +22,23 @@ Open http://localhost:5173. Routes: `/signup`, `/login`, `/home` (home),
 
 The frontend calls `/api/v1/users/...` and `/api/v1/products/...`; Vite forwards
 the same paths to the backend. To change the backend address, copy `.env.example` to
-`.env.local` and update `API_TARGET`. Restart Vite after changing environment
+`.env` and update `API_TARGET`. The default target is the deployed backend at
+`https://forma-ecommerce-pi.vercel.app`. For a local backend, set
+`API_TARGET=http://localhost:3000`. Restart Vite after changing environment
 variables. Never put backend secrets in variables beginning with `VITE_`.
+
+## Vercel deployment
+
+Create a separate Vercel project for the frontend using the same repository.
+Set Root Directory to `frontend` and Framework Preset to Vite. The committed
+`vercel.json` sets the build command and output directory, proxies `/api/v1/*`
+to the deployed backend, and serves `index.html` for frontend routes.
+
+Set the frontend project's environment variable `VITE_API_URL=/api/v1`.
+`API_TARGET` is used only by the local Vite development server; production uses
+the destination in `vercel.json`. Keep these two backend targets aligned when
+changing backend deployments. Do not copy database or JWT secrets into this
+project. Redeploy after changing build environment variables.
 
 ## Structure
 
