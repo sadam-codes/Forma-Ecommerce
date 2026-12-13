@@ -23,9 +23,10 @@ async function bootstrap() {
     }));
     app.enableShutdownHooks();
     await app.listen(process.env.PORT ?? 3000);
-  } catch {
+  } catch (error) {
     Logger.error(
-      'Application failed to start. Check database connection and configuration.',
+      error instanceof Error ? error.message : 'Unknown application startup error.',
+      error instanceof Error ? error.stack : undefined,
       'Bootstrap',
     );
     process.exit(1);
