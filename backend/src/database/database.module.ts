@@ -1,6 +1,10 @@
 import { Module } from '@nestjs/common';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { SequelizeModule } from '@nestjs/sequelize';
+import { createRequire } from 'node:module';
+
+// Keep the PostgreSQL driver visible to Vercel's dependency tracing.
+const pg = createRequire(import.meta.url)('pg');
 
 @Module({
   imports: [
@@ -16,6 +20,7 @@ import { SequelizeModule } from '@nestjs/sequelize';
 
         return {
           dialect: 'postgres' as const,
+          dialectModule: pg,
           uri: url.toString(),
           autoLoadModels: true,
           synchronize: false,
