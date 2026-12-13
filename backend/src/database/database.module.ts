@@ -1,9 +1,7 @@
 import { Module } from '@nestjs/common';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { SequelizeModule } from '@nestjs/sequelize';
-import { createRequire } from 'node:module';
-
-const pg = createRequire(import.meta.url)('pg');
+import pg from 'pg';
 
 @Module({
   imports: [
