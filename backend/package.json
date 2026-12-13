@@ -13,6 +13,7 @@
     "test:sessions": "npm run build && node --test test/sessions.test.mjs",
     "images:cleanup": "npm run build && node scripts/cleanup-images.mjs",
     "db:setup": "npm run build && node scripts/setup-database.mjs",
+    "db:seed": "npm run build && node scripts/seed-products.mjs",
     "test:checkout": "npm run build && node test/checkout.integration.mjs",
     "build": "nest build",
     "format": "prettier --write \"src/**/*.ts\"",
