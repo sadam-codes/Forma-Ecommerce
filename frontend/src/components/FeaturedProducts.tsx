@@ -1,3 +1,4 @@
+import { resolveImageUrl } from "../api/imageUrl";
 import { ArrowUpRight, PackageOpen } from "lucide-react";
 import { Link } from "react-router-dom";
 import { useProducts } from "../hooks/useProducts";
@@ -71,7 +72,7 @@ export function FeaturedProducts() {
                 <PackageOpen size={38} strokeWidth={1} />
                 {product.imageUrl && (
                   <img
-                    src={product.imageUrl}
+                    src={resolveImageUrl(product.imageUrl)}
                     alt={product.name}
                     loading="lazy"
                     decoding="async"

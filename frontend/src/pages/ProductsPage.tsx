@@ -1,3 +1,4 @@
+import { resolveImageUrl } from "../api/imageUrl";
 import { Pagination } from "../components/Pagination";
 import { PackageOpen, Search, ArrowUpRight } from "lucide-react";
 import { useState } from "react";
@@ -173,7 +174,7 @@ export function ProductsPage() {
                 <div className="product-card-image">
                   {product.imageUrl ? (
                     <img
-                      src={product.imageUrl}
+                      src={resolveImageUrl(product.imageUrl)}
                       alt={product.name}
                       loading="lazy"
                       decoding="async"

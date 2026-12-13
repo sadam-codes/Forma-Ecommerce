@@ -1,3 +1,4 @@
+import { resolveImageUrl } from "../api/imageUrl";
 import { useEffect, useRef, useState } from "react";
 import axios from "axios";
 import type { ChangeEvent, FormEvent } from "react";
@@ -184,7 +185,7 @@ export function ProductForm({ product, onClose, onSaved }: Props) {
               Product image <small>Optional</small>
             </span>
             <div className="flex min-w-0 flex-wrap items-center gap-5 rounded-lg border border-dashed border-[#c8d3bb] bg-[#f5f7ef] p-4 md:p-5 [&>img]:h-28 [&>img]:w-24 [&>img]:rounded [&>img]:object-cover">
-              {preview && <img src={preview} alt="Product preview" />}
+              {preview && <img src={resolveImageUrl(preview)} alt="Product preview" />}
               <label className="product-image-picker">
                 <ImagePlus size={24} strokeWidth={1.4} />
                 <strong>

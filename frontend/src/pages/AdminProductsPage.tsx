@@ -1,3 +1,4 @@
+import { resolveImageUrl } from "../api/imageUrl";
 import { useState } from "react";
 import { Link, Navigate } from "react-router-dom";
 import {
@@ -183,7 +184,7 @@ function ProductManagement() {
                           <Package size={20} />
                           {product.imageUrl && (
                             <img
-                              src={product.imageUrl}
+                              src={resolveImageUrl(product.imageUrl)}
                               alt=""
                               onError={(event) => {
                                 event.currentTarget.hidden = true;

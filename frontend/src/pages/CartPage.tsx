@@ -1,3 +1,4 @@
+import { resolveImageUrl } from "../api/imageUrl";
 import { useState } from "react";
 import { Link, Navigate } from "react-router-dom";
 import {
@@ -129,7 +130,7 @@ export function CartPage() {
                   <PackageOpen size={30} strokeWidth={1} />
                   {item.product.imageUrl && (
                     <img
-                      src={item.product.imageUrl}
+                      src={resolveImageUrl(item.product.imageUrl)}
                       alt={item.product.name}
                       className="absolute size-full object-cover"
                     />

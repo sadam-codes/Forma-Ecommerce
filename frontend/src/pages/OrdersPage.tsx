@@ -1,3 +1,4 @@
+import { resolveImageUrl } from "../api/imageUrl";
 import { Pagination } from "../components/Pagination";
 import {
   ArrowLeft,
@@ -152,7 +153,7 @@ export function OrdersPage() {
                         <PackageOpen size={24} strokeWidth={1} />
                         {item.imageUrl && (
                           <img
-                            src={item.imageUrl}
+                            src={resolveImageUrl(item.imageUrl)}
                             alt={item.name}
                             loading="lazy"
                             className="absolute size-full object-contain"
