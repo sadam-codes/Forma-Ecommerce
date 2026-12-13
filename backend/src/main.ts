@@ -32,4 +32,4 @@ async function bootstrap() {
     process.exit(1);
   }
 }
-await bootstrap();
+void bootstrap();
